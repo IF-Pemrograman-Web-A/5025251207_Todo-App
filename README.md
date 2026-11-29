@@ -5,7 +5,8 @@ NRP: 5025251207
 
 ---
 ## 📌 Deskripsi Proyek
-Website Todo List yang dikembangkan lebih lanjut menggunakan **PHP** dan **database MySQL**. Website ini memungkinkan user untuk mengatur daftar kegiatan harian (Personal & Shared), menambahkan lampiran foto, menetapkan due date, serta mengatur notifikasi pengingat.
+Website Todo List yang berbasis **PHP** dan **database MySQL** dan telah dikembangkan menggunakan arsitektur RESTful API untuk pengelolaan data secara asinkron tanpa reload page. Website ini memungkinkan user untuk mengatur daftar kegiatan harian (Personal & Shared), menambahkan lampiran foto, menetapkan due date, serta mengatur notifikasi pengingat.
+Seluruh operasi CRUD ditangani melalui satu endpoint terpusat (api.php) menggunakan metode HTTP yang sesuai (GET, POST, PUT, PATCH, DELETE), dilengkapi validasi input, kode status HTTP yang tepat untuk respons sukses maupun error, serta autentikasi berbasis API Key
 
 ---
 ## 🖼️ Tampilan Aplikasi
@@ -39,6 +40,8 @@ Website Todo List yang dikembangkan lebih lanjut menggunakan **PHP** dan **datab
 ```
 todolist/
 ├── index.php         # Halaman utama aplikasi, CRUD, dan tampilan
+├── API.php           # REST API (backend CRUD)
+├── api-app.js        # memanggil API.php dan menampilkan data
 ├── config.php        # Konfigurasi koneksi database MySQL
 ├── menu-bar.php      # Sidebar kategori tugas (Personal, Shared)
 ├── cantik.css        # Modifikasi tampilan web (warna, tema gelap/terang, layout)
@@ -49,7 +52,6 @@ todolist/
 ├── E05.png           # Ikon app untuk PWA
 ├── manifest.json     # Konfigurasi PWA
 └── hateemel.html     # Referensi antarmuka HTML awal
-
 
 ```
 
@@ -67,19 +69,50 @@ todolist/
    - **Host**: `localhost` 
    - **Database Name**: `todo_db`
    - **User**: `root`
-4. Jalankan folder ini melalui Apache/XAMPP (misalnya `http://localhost/todolist/index.php`):
-
+4. Jalankan folder ini melalui Apache/XAMPP (misalnya `http://localhost/todolist/index.php`)
+5. Uji API langsung (contoh via curl):
+   ```
+    curl -i -H "X-API-Key: rahasia" "http://localhost/todolist/api.php?type=personal"
+   ```
+   
 ---
-## 📸 Lampiran
+## 🔌 API
 
-<img width="1440" height="820" alt="Screenshot 2026-10-19 at 7 46 55 PM" src="https://github.com/user-attachments/assets/98faa495-ea67-4d23-802e-232b4e356375" />
+### Autentikasi
+Semua request ke API wajib mengirim header:
+```
+X-API-Key: rahasia
+```
+### Endpoint
+| Metode | Endpoint | Fungsi | Respons Sukses |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api.php` | Membaca seluruh daftar tugas (Personal & Shared) | `200 OK` |
+| `GET` | `/api.php?type=personal` | Membaca daftar tugas kategori Personal | `200 OK` |
+| `GET` | `/api.php?type=shared` | Membaca daftar tugas kategori Shared | `200 OK` |
+| `GET` | `/api.php?id={id}` | Membaca detail satu tugas berdasarkan ID | `200 OK` |
+| `POST` | `/api.php` | Membuat tugas baru (JSON atau `multipart/form-data` dengan gambar) | `201 Created` |
+| `PUT` | `/api.php?id={id}` | Memperbarui seluruh data tugas berdasarkan ID | `200 OK` |
+| `PATCH` | `/api.php?id={id}` | Memperbarui sebagian field tugas (contoh: status `is_completed`) | `200 OK` |
+| `DELETE` | `/api.php?id={id}` | Menghapus tugas beserta file gambarnya dari server | `200 OK` |
 
-<img width="1440" height="820" alt="Screenshot 2026-10-19 at 7 46 37 PM" src="https://github.com/user-attachments/assets/91f24dbf-b784-4e6c-80d0-b0935a52bcca" />
+### Kode Respons
+| Kode | Arti | Kapan |
+| :--- | :--- | :--- |
+| `200` | OK | `GET`, `PUT`, `PATCH`, atau `DELETE` berhasil |
+| `201` | Created | `POST` berhasil membuat todo baru |
+| `204` | No Content | Respons kosong tanpa body (jika diterapkan pada endpoint tertentu) |
+| `400` | Bad Request | `id` atau `type` tidak valid, body JSON rusak, data tidak lengkap, atau validasi gagal (`title` kosong, format tanggal/jam/gambar salah) |
+| `401` | Unauthorized | API key (`X-API-Key`) salah atau tidak ada |
+| `404` | Not Found | Todo dengan `id` tersebut tidak ditemukan |
+| `405` | Method Not Allowed | Method HTTP tidak didukung |
+| `422` | Unprocessable Entity | Validasi payload/entitas gagal (bila dipisahkan dari `400`) |
+| `500` | Internal Server Error | Error di server atau kegagalan query/koneksi database |
 
-<img width="1440" height="856" alt="Screenshot 2026-11-02 at 5 45 51 PM" src="https://github.com/user-attachments/assets/641ee545-ff27-4f68-b849-5a2539c7696c" />
-
-<img width="1440" height="900" alt="Screenshot 2026-11-02 at 5 48 40 PM" src="https://github.com/user-attachments/assets/e18c110a-5180-4ce2-9a3e-8804ef8c06fa" />
-
-
-
-
+### Contoh Error 
+```
+ {
+  "status": "error",
+  "message": "Data tidak valid",
+  "errors": { "title": "Title wajib diisi" }
+}
+```

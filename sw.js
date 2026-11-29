@@ -1,7 +1,7 @@
-const CACHE_NAME = 'todo-app-v1';
+const CACHE_NAME = 'todo-app-v2';
 const ASSETS_TO_CACHE = [
     './',
-    './index.php', './cantik.css', './interaction.js', './manifest.json','./icon-192.png','./E05.png'
+    './index.php', './cantik.css', './interaction.js', './api-app.js', './manifest.json','./icon-192.png','./E05.png'
 ];
 self.addEventListener("install", function(event) {
     event.waitUntil(
@@ -31,6 +31,8 @@ self.addEventListener("activate", function(event) {
 
 self.addEventListener("fetch", function(event) {
     if (event.request.method !== 'GET') return;
+   
+    if (event.request.url.includes('api.php')) return;
 
     event.respondWith(
         caches.match(event.request).then(function(cachedResponse) {
@@ -47,7 +49,6 @@ self.addEventListener("fetch", function(event) {
             }
 
             return fetch(event.request).catch(function() {
-                // Fallback halaman utama jika offline total
                 return caches.match('./hateemel.html');
             });
         })

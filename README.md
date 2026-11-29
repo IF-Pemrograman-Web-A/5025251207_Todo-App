@@ -22,6 +22,7 @@ Seluruh operasi CRUD ditangani melalui satu endpoint terpusat (api.php) mengguna
 - **MENU CATEGORY** : Memilih kategori tugas antara **Personal** atau **Shared** melalui sidebar menu.
 - **ADD NEW** : Menambahkan daftar tugas baru yang disertai dengan judul, deskripsi, due date, gambar/foto, serta notifikasi waktu
 - **EDIT** : Mengubah judul, deskripsi, due date, waktu notifikasi, serta mengganti/menambahkan foto pada daftar tugas yang sudah tersimpan sebelumnya
+- **API Key Authentication**: Proteksi seluruh endpoint menggunakan header `X-API-Key`.
 - **DELETE** : Menghapus daftar tugas yang sudah tidak diperlukan lagi 
 - **COMPLETE/ INCOMPLETE** : Menandai tugas yang sudah selesai atau mengembalikannya ke status belum selesai
 - **UPLOAD IMAGE** : Insert gambar yang disimpan di foler `uploads/` dan disimpan di database MySQL 

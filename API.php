@@ -1,10 +1,9 @@
 <?php
-// E06 - RESTful API for Todo App
+// E06
 
 header("Content-Type: application/json; charset=UTF-8");
 require_once 'config.php';
-
-define('API_KEY', 'rahasia');
+define('API_KEY', $_ENV['API_KEY'] ?? getenv('API_KEY') ?: '');
 define('UPLOAD_DIR', __DIR__ . '/uploads/');
 
 function respond($code, $data) {
@@ -75,7 +74,7 @@ function deleteFileIfExists($relativePath) {
 }
 
 $key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if ($key !== API_KEY) {
+if (API_KEY === '' || !hash_equals(API_KEY, $key)) {
     respond(401, ["status" => "error", "message" => "API key salah atau tidak ada"]);
 }
 

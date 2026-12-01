@@ -1,4 +1,5 @@
 <?php
+require_once 'config.php';
 $type = (isset($_GET['type']) && $_GET['type'] === 'shared') ? 'shared' : 'personal';
 ?>
 <!DOCTYPE html>
@@ -84,6 +85,7 @@ $type = (isset($_GET['type']) && $_GET['type'] === 'shared') ? 'shared' : 'perso
     <div id="modalRoot"></div>
 
     <script src="interaction.js"></script>
+    <script>window.API_KEY = <?= json_encode($_ENV['API_KEY'] ?? '') ?>;</script>
     <script src="api-app.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 const API_URL = 'API.php';
-const API_KEY = 'rahasia';
+const API_KEY = window.API_KEY;
 const TYPE = document.body.dataset.type || 'personal';
 
 let todos = [];

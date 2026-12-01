@@ -10,10 +10,10 @@ Website Todo List yang berbasis **PHP** dan **database MySQL** yang telah di-dep
 ---
 ## 🖼️ Tampilan Aplikasi
 | Mode Gelap (Dark Mode) |
-<img width="1440" height="856" alt="Screenshot 2026-11-02 at 5 39 56 PM" src="https://github.com/user-attachments/assets/9f3364eb-0414-4743-b16a-bdb961e4c337" />
+<img width="1440" height="900" alt="Screenshot 2026-12-02 at 1 16 09 AM" src="https://github.com/user-attachments/assets/1a2b30e4-43e2-4d72-87fc-d76417a7f947" />
 
 | Mode Terang (Light Mode) |
-<img width="1440" height="856" alt="Screenshot 2026-11-02 at 5 40 29 PM" src="https://github.com/user-attachments/assets/dfd37f73-1f81-47a1-9e3b-bdbb8bd7a4a2" />
+<img width="1440" height="900" alt="Screenshot 2026-12-02 at 1 15 34 AM" src="https://github.com/user-attachments/assets/95d99e12-4bda-4016-b184-33cbcab7d78c" />
 
 
 ---
